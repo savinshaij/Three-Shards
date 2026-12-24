@@ -1,0 +1,378 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/goblin_raider.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_vision.gd" id="3_vision"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_movement.gd" id="4_movement"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_pathing.gd" id="5_pathing"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/Goblin/Idle.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/Goblin/Run.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/Goblin/Attack.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/projatile-attacks-for-specific-eneimes/Goblin/Attack3.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/Goblin/Take Hit.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/Goblin/Death.png" id="tex_6"]
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0_0"]
+atlas = ExtResource("tex_1")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1_1"]
+atlas = ExtResource("tex_1")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_2_2"]
+atlas = ExtResource("tex_1")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_3_3"]
+atlas = ExtResource("tex_1")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_0_4"]
+atlas = ExtResource("tex_2")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_1_5"]
+atlas = ExtResource("tex_2")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_2_6"]
+atlas = ExtResource("tex_2")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_3_7"]
+atlas = ExtResource("tex_2")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_4_8"]
+atlas = ExtResource("tex_2")
+region = Rect2(600, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_5_9"]
+atlas = ExtResource("tex_2")
+region = Rect2(750, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_6_10"]
+atlas = ExtResource("tex_2")
+region = Rect2(900, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_7_11"]
+atlas = ExtResource("tex_2")
+region = Rect2(1050, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_0_12"]
+atlas = ExtResource("tex_3")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_1_13"]
+atlas = ExtResource("tex_3")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_2_14"]
+atlas = ExtResource("tex_3")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_3_15"]
+atlas = ExtResource("tex_3")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_4_16"]
+atlas = ExtResource("tex_3")
+region = Rect2(600, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_5_17"]
+atlas = ExtResource("tex_3")
+region = Rect2(750, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_6_18"]
+atlas = ExtResource("tex_3")
+region = Rect2(900, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_7_19"]
+atlas = ExtResource("tex_3")
+region = Rect2(1050, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_0_20"]
+atlas = ExtResource("tex_4")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_1_21"]
+atlas = ExtResource("tex_4")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_2_22"]
+atlas = ExtResource("tex_4")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_3_23"]
+atlas = ExtResource("tex_4")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_4_24"]
+atlas = ExtResource("tex_4")
+region = Rect2(600, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_5_25"]
+atlas = ExtResource("tex_4")
+region = Rect2(750, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_6_26"]
+atlas = ExtResource("tex_4")
+region = Rect2(900, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_7_27"]
+atlas = ExtResource("tex_4")
+region = Rect2(1050, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_8_28"]
+atlas = ExtResource("tex_4")
+region = Rect2(1200, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_9_29"]
+atlas = ExtResource("tex_4")
+region = Rect2(1350, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_10_30"]
+atlas = ExtResource("tex_4")
+region = Rect2(1500, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_throw_11_31"]
+atlas = ExtResource("tex_4")
+region = Rect2(1650, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_0_32"]
+atlas = ExtResource("tex_5")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_1_33"]
+atlas = ExtResource("tex_5")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_2_34"]
+atlas = ExtResource("tex_5")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_3_35"]
+atlas = ExtResource("tex_5")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_0_36"]
+atlas = ExtResource("tex_6")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_1_37"]
+atlas = ExtResource("tex_6")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_2_38"]
+atlas = ExtResource("tex_6")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_3_39"]
+atlas = ExtResource("tex_6")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_3_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_run_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_1_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_2_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_3_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_4_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_5_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_6_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_7_11")
+}],
+"loop": true,
+"name": &"run",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_0_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_1_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_2_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_3_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_4_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_5_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_6_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_7_19")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_0_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_1_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_2_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_3_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_4_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_5_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_6_26")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_7_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_8_28")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_9_29")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_10_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_throw_11_31")
+}],
+"loop": false,
+"name": &"throw",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hurt_0_32")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hurt_1_33")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hurt_2_34")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_hurt_3_35")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_die_0_36")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_1_37")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_2_38")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_3_39")
+}],
+"loop": false,
+"name": &"die",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(26, 38)
+
+[sub_resource type="RectangleShape2D" id="Rect_hurt"]
+size = Vector2(28, 38)
+
+[node name="GoblinRaider" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("1_enemy")
+enemy_name = "Goblin Raider"
+move_speed = 85.0
+chase_speed = 125.0
+patrol_distance = 90.0
+contact_damage = 1
+attack_damage = 1
+attack_range = 54.0
+attack_cooldown = 1.25
+is_flying = false
+sprite_faces_left = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.0, -8.5)
+scale = Vector2(1.08, 1.08)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Rect_hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 3
+
+[node name="Vision" type="Node" parent="."]
+script = ExtResource("3_vision")
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("4_movement")
+
+[node name="Pathing" type="Node" parent="."]
+script = ExtResource("5_pathing")

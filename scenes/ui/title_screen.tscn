@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://cef3nd8p5gl11"]
+
+[ext_resource type="Script" uid="uid://dxwfa636nbb8d" path="res://scripts/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/title_bg.png" id="2_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Boldonse/Boldonse-Regular.ttf" id="3_boldonse"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="4_lekton"]
+
+[sub_resource type="Gradient" id="Grad_scrim"]
+offsets = PackedFloat32Array(0, 0.36, 0.65, 1)
+colors = PackedColorArray(0.07, 0.07, 0.07, 0.88, 0.125, 0.125, 0.125, 0.56, 0.125, 0.125, 0.125, 0.05, 0.05, 0.05, 0.05, 0.2)
+
+[sub_resource type="GradientTexture2D" id="GradTex_scrim"]
+gradient = SubResource("Grad_scrim")
+width = 256
+height = 8
+
+[sub_resource type="StyleBoxEmpty" id="SB_title_btn"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="SB_title_btn_active"]
+bg_color = Color(0.16, 0.16, 0.16, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.92)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[node name="TitleScreen" type="CanvasLayer" unique_id=1089733793]
+process_mode = 3
+layer = 20
+script = ExtResource("1_title")
+
+[node name="Root" type="Control" parent="." unique_id=1238437421]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Backdrop" type="TextureRect" parent="Root" unique_id=776588572]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeftScrim" type="TextureRect" parent="Root" unique_id=776588573]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradTex_scrim")
+expand_mode = 1
+
+[node name="SafeArea" type="Control" parent="Root" unique_id=1850822683]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 56.0
+offset_right = -68.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBlock" type="VBoxContainer" parent="Root/SafeArea" unique_id=1716987151]
+layout_mode = 0
+offset_right = 680.0
+offset_bottom = 420.0
+theme_override_constants/separation = 34
+
+[node name="Title" type="Label" parent="Root/SafeArea/TopBlock" unique_id=833218052]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_boldonse")
+theme_override_font_sizes/font_size = 44
+text = "THREE SHREDS"
+autowrap_mode = 0
+
+[node name="Menu" type="VBoxContainer" parent="Root/SafeArea/TopBlock" unique_id=1374455020]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ContinueButton" type="Button" parent="Root/SafeArea/TopBlock/Menu" unique_id=1374455021]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_title_btn")
+theme_override_styles/hover = SubResource("SB_title_btn")
+theme_override_styles/pressed = SubResource("SB_title_btn_active")
+theme_override_styles/focus = SubResource("SB_title_btn_active")
+text = "  CONTINUE"
+alignment = 0
+
+[node name="NewGameButton" type="Button" parent="Root/SafeArea/TopBlock/Menu" unique_id=1374455022]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_title_btn")
+theme_override_styles/hover = SubResource("SB_title_btn")
+theme_override_styles/pressed = SubResource("SB_title_btn_active")
+theme_override_styles/focus = SubResource("SB_title_btn_active")
+text = "> NEW GAME"
+alignment = 0
+
+[node name="LoadButton" type="Button" parent="Root/SafeArea/TopBlock/Menu" unique_id=1374455023]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_title_btn")
+theme_override_styles/hover = SubResource("SB_title_btn")
+theme_override_styles/pressed = SubResource("SB_title_btn_active")
+theme_override_styles/focus = SubResource("SB_title_btn_active")
+text = "  LOAD"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Root/SafeArea/TopBlock/Menu" unique_id=1374455024]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_title_btn")
+theme_override_styles/hover = SubResource("SB_title_btn")
+theme_override_styles/pressed = SubResource("SB_title_btn_active")
+theme_override_styles/focus = SubResource("SB_title_btn_active")
+text = "  SETTINGS"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Root/SafeArea/TopBlock/Menu" unique_id=1374455025]
+custom_minimum_size = Vector2(240, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_title_btn")
+theme_override_styles/hover = SubResource("SB_title_btn")
+theme_override_styles/pressed = SubResource("SB_title_btn_active")
+theme_override_styles/focus = SubResource("SB_title_btn_active")
+text = "  QUIT"
+alignment = 0
+
+[node name="Version" type="Label" parent="Root/SafeArea" unique_id=1435495724]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_right = 180.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = ExtResource("4_lekton")
+theme_override_font_sizes/font_size = 14
+text = "v 0.1.0"
+
+[node name="Controls" type="Label" parent="Root/SafeArea" unique_id=357073179]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.78, 0.78, 0.78, 1)
+theme_override_fonts/font = ExtResource("4_lekton")
+theme_override_font_sizes/font_size = 14
+text = "A/D Move  ·  Space Jump  ·  X Slash"
+horizontal_alignment = 2

@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue_box.gd" id="1_dlg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="2_reg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Bold.ttf" id="3_bold"]
+
+[sub_resource type="StyleBoxFlat" id="SB_dlg_frame"]
+bg_color = Color(0.08, 0.08, 0.08, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.95, 0.95, 0.92)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_choices_frame"]
+bg_color = Color(0.08, 0.08, 0.08, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.95, 0.95, 0.92)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 10
+
+[node name="DialogueBox" type="CanvasLayer"]
+process_mode = 3
+layer = 35
+script = ExtResource("1_dlg")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BoxAnchor" type="Control" parent="Root"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 150.0
+offset_right = 760.0
+offset_bottom = 292.0
+mouse_filter = 1
+
+[node name="Frame" type="PanelContainer" parent="Root/BoxAnchor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_dlg_frame")
+
+[node name="Margin" type="MarginContainer" parent="Root/BoxAnchor/Frame"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Root/BoxAnchor/Frame/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SpeakerLabel" type="Label" parent="Root/BoxAnchor/Frame/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 12
+text = "VAELEN"
+horizontal_alignment = 1
+
+[node name="TextLabel" type="Label" parent="Root/BoxAnchor/Frame/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_reg")
+theme_override_font_sizes/font_size = 20
+text = "Don't let the silence get into your head."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ContinueHint" type="Label" parent="Root/BoxAnchor/Frame/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.62, 1)
+theme_override_fonts/font = ExtResource("2_reg")
+theme_override_font_sizes/font_size = 12
+text = "E / Enter ▸"
+horizontal_alignment = 2
+
+[node name="Pointer" type="Polygon2D" parent="Root/BoxAnchor"]
+color = Color(0.08, 0.08, 0.08, 0.9)
+polygon = PackedVector2Array(270, 141, 280, 160, 290, 141)
+
+[node name="PointerOutline" type="Line2D" parent="Root/BoxAnchor"]
+points = PackedVector2Array(270, 141, 280, 160, 290, 141)
+width = 1.4
+default_color = Color(0.95, 0.95, 0.95, 0.92)
+
+[node name="ChoicesPanel" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 0
+offset_left = 776.0
+offset_top = 150.0
+offset_right = 1016.0
+offset_bottom = 292.0
+theme_override_styles/panel = SubResource("SB_choices_frame")
+
+[node name="Margin" type="MarginContainer" parent="Root/ChoicesPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="Choices" type="VBoxContainer" parent="Root/ChoicesPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1

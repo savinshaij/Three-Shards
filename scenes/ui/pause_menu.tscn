@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="FontFile" path="res://assets/fonts/Boldonse/Boldonse-Regular.ttf" id="2_boldonse"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="3_lekton"]
+[ext_resource type="Shader" path="res://shaders/backdrop_blur.gdshader" id="4_blur"]
+
+[sub_resource type="ShaderMaterial" id="Mat_pause_blur"]
+shader = ExtResource("4_blur")
+shader_parameter/blur_radius = 4.5
+shader_parameter/dim_color = Color(0.03, 0.03, 0.035, 0.56)
+
+[sub_resource type="StyleBoxFlat" id="SB_pause_modal"]
+bg_color = Color(0.07, 0.07, 0.075, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.42)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 24
+
+[sub_resource type="StyleBoxEmpty" id="SB_pause_btn"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="SB_pause_btn_active"]
+bg_color = Color(0.16, 0.16, 0.16, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.92)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 30
+script = ExtResource("1_pause")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="BlurBackdrop" type="ColorRect" parent="Root"]
+material = SubResource("Mat_pause_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Modal" type="Panel" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -280.0
+offset_right = 520.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_pause_modal")
+
+[node name="SafeArea" type="Control" parent="Root/Modal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 44.0
+offset_right = -56.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameName" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.82, 0.82, 0.82, 0.88)
+theme_override_fonts/font = ExtResource("2_boldonse")
+theme_override_font_sizes/font_size = 16
+text = "THREE SHREDS"
+autowrap_mode = 0
+
+[node name="Title" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 420.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_boldonse")
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+autowrap_mode = 0
+
+[node name="Divider" type="ColorRect" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 84.0
+offset_right = 116.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Menu" type="VBoxContainer" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 360.0
+offset_bottom = 390.0
+theme_override_constants/separation = 8
+
+[node name="ResumeButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(360, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_pause_btn")
+theme_override_styles/hover = SubResource("SB_pause_btn")
+theme_override_styles/pressed = SubResource("SB_pause_btn_active")
+theme_override_styles/focus = SubResource("SB_pause_btn_active")
+text = "> RESUME"
+alignment = 0
+
+[node name="RestartButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(360, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_pause_btn")
+theme_override_styles/hover = SubResource("SB_pause_btn")
+theme_override_styles/pressed = SubResource("SB_pause_btn_active")
+theme_override_styles/focus = SubResource("SB_pause_btn_active")
+text = "  RESTART"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(360, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_pause_btn")
+theme_override_styles/hover = SubResource("SB_pause_btn")
+theme_override_styles/pressed = SubResource("SB_pause_btn_active")
+theme_override_styles/focus = SubResource("SB_pause_btn_active")
+text = "  SETTINGS"
+alignment = 0
+
+[node name="TitleButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(360, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_pause_btn")
+theme_override_styles/hover = SubResource("SB_pause_btn")
+theme_override_styles/pressed = SubResource("SB_pause_btn_active")
+theme_override_styles/focus = SubResource("SB_pause_btn_active")
+text = "  TITLE"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(360, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_pause_btn")
+theme_override_styles/hover = SubResource("SB_pause_btn")
+theme_override_styles/pressed = SubResource("SB_pause_btn_active")
+theme_override_styles/focus = SubResource("SB_pause_btn_active")
+text = "  QUIT"
+alignment = 0
+
+[node name="Footnote" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.62, 0.62, 0.62, 1)
+theme_override_fonts/font = ExtResource("3_lekton")
+theme_override_font_sizes/font_size = 14
+text = "Esc / P Resume  ·  R Restart"

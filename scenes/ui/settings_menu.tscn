@@ -1,0 +1,246 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_settings"]
+[ext_resource type="FontFile" path="res://assets/fonts/Boldonse/Boldonse-Regular.ttf" id="2_boldonse"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="3_lekton"]
+[ext_resource type="Shader" path="res://shaders/backdrop_blur.gdshader" id="4_blur"]
+
+[sub_resource type="ShaderMaterial" id="Mat_settings_blur"]
+shader = ExtResource("4_blur")
+shader_parameter/blur_radius = 4.5
+shader_parameter/dim_color = Color(0.03, 0.03, 0.035, 0.56)
+
+[sub_resource type="StyleBoxFlat" id="SB_settings_modal"]
+bg_color = Color(0.07, 0.07, 0.075, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.42)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 24
+
+[sub_resource type="StyleBoxEmpty" id="SB_settings_btn"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="SB_settings_btn_active"]
+bg_color = Color(0.16, 0.16, 0.16, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.92)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="SB_preview_panel"]
+bg_color = Color(0.1, 0.1, 0.11, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.34)
+
+[node name="SettingsMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 40
+script = ExtResource("1_settings")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="BlurBackdrop" type="ColorRect" parent="Root"]
+material = SubResource("Mat_settings_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Modal" type="Panel" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -280.0
+offset_right = 520.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("SB_settings_modal")
+
+[node name="SafeArea" type="Control" parent="Root/Modal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = 44.0
+offset_right = -56.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameName" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.82, 0.82, 0.82, 0.88)
+theme_override_fonts/font = ExtResource("2_boldonse")
+theme_override_font_sizes/font_size = 16
+text = "THREE SHREDS"
+autowrap_mode = 0
+
+[node name="Title" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 420.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_boldonse")
+theme_override_font_sizes/font_size = 32
+text = "SETTINGS"
+autowrap_mode = 0
+
+[node name="Divider" type="ColorRect" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 84.0
+offset_right = 116.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="SectionLabel" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 380.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = ExtResource("3_lekton")
+theme_override_font_sizes/font_size = 16
+text = "SELECT PLAYER"
+
+[node name="Menu" type="VBoxContainer" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_top = 166.0
+offset_right = 380.0
+offset_bottom = 360.0
+theme_override_constants/separation = 8
+
+[node name="NewPlayerButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(380, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_settings_btn")
+theme_override_styles/hover = SubResource("SB_settings_btn")
+theme_override_styles/pressed = SubResource("SB_settings_btn_active")
+theme_override_styles/focus = SubResource("SB_settings_btn_active")
+text = "> NEW · TOMMY  [SELECTED]"
+alignment = 0
+
+[node name="OldPlayerButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(380, 46)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_settings_btn")
+theme_override_styles/hover = SubResource("SB_settings_btn")
+theme_override_styles/pressed = SubResource("SB_settings_btn_active")
+theme_override_styles/focus = SubResource("SB_settings_btn_active")
+text = "  OLD · SHADOW"
+alignment = 0
+
+[node name="Spacer" type="Control" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="Root/Modal/SafeArea/Menu"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_settings_btn")
+theme_override_styles/hover = SubResource("SB_settings_btn")
+theme_override_styles/pressed = SubResource("SB_settings_btn_active")
+theme_override_styles/focus = SubResource("SB_settings_btn_active")
+text = "  BACK"
+alignment = 0
+
+[node name="PreviewPanel" type="Panel" parent="Root/Modal/SafeArea"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 108.0
+offset_right = 928.0
+offset_bottom = 432.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SB_preview_panel")
+
+[node name="PreviewLabel" type="Label" parent="Root/Modal/SafeArea/PreviewPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 388.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.62, 0.62, 0.62, 1)
+theme_override_fonts/font = ExtResource("3_lekton")
+theme_override_font_sizes/font_size = 14
+text = "PREVIEW"
+horizontal_alignment = 1
+
+[node name="PreviewCenter" type="Node2D" parent="Root/Modal/SafeArea/PreviewPanel"]
+position = Vector2(204, 164)
+
+[node name="PreviewSprite" type="AnimatedSprite2D" parent="Root/Modal/SafeArea/PreviewPanel/PreviewCenter"]
+scale = Vector2(5.2, 5.2)
+
+[node name="PreviewName" type="Label" parent="Root/Modal/SafeArea/PreviewPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 388.0
+offset_bottom = 306.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_fonts/font = ExtResource("3_lekton")
+theme_override_font_sizes/font_size = 16
+text = "NEW · TOMMY"
+horizontal_alignment = 1
+
+[node name="Footnote" type="Label" parent="Root/Modal/SafeArea"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.62, 0.62, 0.62, 1)
+theme_override_fonts/font = ExtResource("3_lekton")
+theme_override_font_sizes/font_size = 14
+text = "Enter / Click Select  ·  Esc Back"

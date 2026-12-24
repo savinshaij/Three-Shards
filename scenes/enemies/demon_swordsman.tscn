@@ -1,0 +1,430 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/demon_swordsman.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_vision.gd" id="3_vision"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_movement.gd" id="4_movement"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_pathing.gd" id="5_pathing"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-idle.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-moving.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-charge-stab.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-attack-prepare-leap.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-attack-leap.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-attack-landed.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-jumping.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-falling.png" id="tex_8"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-knockback.png" id="tex_9"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-swordsman/spritesheets/1x/demon-swordsman-dead-grounded.png" id="tex_10"]
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0_0"]
+atlas = ExtResource("tex_1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1_1"]
+atlas = ExtResource("tex_1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_0_2"]
+atlas = ExtResource("tex_2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_1_3"]
+atlas = ExtResource("tex_2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_2_4"]
+atlas = ExtResource("tex_2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_3_5"]
+atlas = ExtResource("tex_2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_4_6"]
+atlas = ExtResource("tex_2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_5_7"]
+atlas = ExtResource("tex_2")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_6_8"]
+atlas = ExtResource("tex_2")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_7_9"]
+atlas = ExtResource("tex_2")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_0_10"]
+atlas = ExtResource("tex_3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_1_11"]
+atlas = ExtResource("tex_3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_2_12"]
+atlas = ExtResource("tex_3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_3_13"]
+atlas = ExtResource("tex_3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_4_14"]
+atlas = ExtResource("tex_3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_5_15"]
+atlas = ExtResource("tex_3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_6_16"]
+atlas = ExtResource("tex_3")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_7_17"]
+atlas = ExtResource("tex_3")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_8_18"]
+atlas = ExtResource("tex_3")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_9_19"]
+atlas = ExtResource("tex_3")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_10_20"]
+atlas = ExtResource("tex_3")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_11_21"]
+atlas = ExtResource("tex_3")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_12_22"]
+atlas = ExtResource("tex_3")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_charge_stab_13_23"]
+atlas = ExtResource("tex_3")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_prepare_leap_0_24"]
+atlas = ExtResource("tex_4")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_prepare_leap_1_25"]
+atlas = ExtResource("tex_4")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_prepare_leap_2_26"]
+atlas = ExtResource("tex_4")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_leap_0_27"]
+atlas = ExtResource("tex_5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_leap_1_28"]
+atlas = ExtResource("tex_5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_landed_0_29"]
+atlas = ExtResource("tex_6")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_landed_1_30"]
+atlas = ExtResource("tex_6")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_landed_2_31"]
+atlas = ExtResource("tex_6")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_landed_3_32"]
+atlas = ExtResource("tex_6")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_landed_4_33"]
+atlas = ExtResource("tex_6")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_landed_5_34"]
+atlas = ExtResource("tex_6")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_0_35"]
+atlas = ExtResource("tex_7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_0_36"]
+atlas = ExtResource("tex_8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_0_37"]
+atlas = ExtResource("tex_9")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_0_38"]
+atlas = ExtResource("tex_10")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_1_39"]
+atlas = ExtResource("tex_10")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_2_40"]
+atlas = ExtResource("tex_10")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_3_41"]
+atlas = ExtResource("tex_10")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_4_42"]
+atlas = ExtResource("tex_10")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_5_43"]
+atlas = ExtResource("tex_10")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_1_1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_run_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_3_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_4_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_5_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_6_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_7_9")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_0_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_1_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_2_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_3_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_4_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_5_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_6_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_7_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_8_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_9_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_10_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_11_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_12_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_charge_stab_13_23")
+}],
+"loop": false,
+"name": &"charge_stab",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_prepare_leap_0_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_prepare_leap_1_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_prepare_leap_2_26")
+}],
+"loop": false,
+"name": &"prepare_leap",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_leap_0_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_leap_1_28")
+}],
+"loop": true,
+"name": &"attack_leap",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_landed_0_29")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_landed_1_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_landed_2_31")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_landed_3_32")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_landed_4_33")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_attack_landed_5_34")
+}],
+"loop": false,
+"name": &"attack_landed",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_jump_0_35")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_0_36")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hurt_0_37")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_die_0_38")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_1_39")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_2_40")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_3_41")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_4_42")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_5_43")
+}],
+"loop": false,
+"name": &"die",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(26, 36)
+
+[sub_resource type="RectangleShape2D" id="Rect_hurt"]
+size = Vector2(28, 36)
+
+[node name="DemonSwordsman" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("1_enemy")
+enemy_name = "Demon Swordsman"
+move_speed = 75.0
+chase_speed = 145.0
+patrol_distance = 100.0
+contact_damage = 1
+attack_damage = 2
+attack_range = 66.0
+attack_cooldown = 1.4
+is_flying = false
+sprite_faces_left = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.0, -39.6)
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Rect_hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 5
+
+[node name="Vision" type="Node" parent="."]
+script = ExtResource("3_vision")
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("4_movement")
+
+[node name="Pathing" type="Node" parent="."]
+script = ExtResource("5_pathing")

@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/admin_deeds_ui.gd" id="1_admin"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="2_reg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Bold.ttf" id="3_bold"]
+
+[sub_resource type="StyleBoxFlat" id="SB_admin_btn"]
+bg_color = Color(0.08, 0.08, 0.08, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.82, 0.82, 0.85)
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="SB_admin_panel"]
+bg_color = Color(0.07, 0.07, 0.07, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.95, 0.95, 0.92)
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 12
+
+[node name="AdminDeedsUI" type="CanvasLayer"]
+process_mode = 3
+layer = 40
+script = ExtResource("1_admin")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AdminButton" type="Button" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -46.0
+offset_top = 18.0
+offset_right = 46.0
+offset_bottom = 44.0
+grow_horizontal = 2
+tooltip_text = "Dev Only: View all deeds & flags (remove node before publishing)"
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("SB_admin_btn")
+theme_override_styles/hover = SubResource("SB_admin_btn")
+theme_override_styles/pressed = SubResource("SB_admin_btn")
+theme_override_styles/focus = SubResource("SB_admin_btn")
+text = "◆ ADMIN"
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -220.0
+offset_right = 280.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_admin_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 16
+text = "DEV · ALL DEEDS & FLAGS"
+
+[node name="CloseButton" type="Button" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "X"
+
+[node name="Divider" type="ColorRect" parent="Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.95, 0.95, 0.95, 0.35)
+
+[node name="Summary" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_fonts/font = ExtResource("2_reg")
+theme_override_font_sizes/font_size = 12
+text = "Showing all entries (includes hidden)"
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10

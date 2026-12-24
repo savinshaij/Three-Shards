@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://brqveu5jynmu0"]
+
+[ext_resource type="Script" uid="uid://5uqqwe63h5bc" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://cqmvjmdb4n3li" path="res://scripts/health_hud.gd" id="2_health_hud"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Bold.ttf" id="3_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="4_reg"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1367055547]
+process_mode = 3
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Health" type="Control" parent="." unique_id=1736154476]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 36.0
+offset_top = 28.0
+offset_right = 280.0
+offset_bottom = 86.0
+mouse_filter = 2
+script = ExtResource("2_health_hud")
+
+[node name="RoomLabel" type="Label" parent="." unique_id=2090515922]
+offset_left = 82.0
+offset_top = 86.0
+offset_right = 640.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 20
+text = "MIRROR LABYRINTH"
+
+[node name="ControlsLabel" type="Label" parent="." unique_id=1928815136]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 30.0
+offset_right = -36.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = ExtResource("4_reg")
+theme_override_font_sizes/font_size = 13
+text = "ESC PAUSE  ·  R RESTART"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="." unique_id=2024060943]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -48.0
+offset_right = -32.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_fonts/font = ExtResource("4_reg")
+theme_override_font_sizes/font_size = 14
+text = "A/D Move  ·  Space Jump  ·  X/J Slash  ·  Shift/C Dash  ·  E Interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="." unique_id=2109152300]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -104.0
+offset_right = -32.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 19
+text = "SAVED"
+horizontal_alignment = 1
+vertical_alignment = 1

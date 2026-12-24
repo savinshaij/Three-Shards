@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npc_base.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/art/NPC/warrior/Idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/interact-16x16.png" id="3_prompt"]
+
+[sub_resource type="AtlasTexture" id="T_0"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 184, 137)
+
+[sub_resource type="AtlasTexture" id="T_1"]
+atlas = ExtResource("2_idle")
+region = Rect2(184, 0, 184, 137)
+
+[sub_resource type="AtlasTexture" id="T_2"]
+atlas = ExtResource("2_idle")
+region = Rect2(368, 0, 184, 137)
+
+[sub_resource type="AtlasTexture" id="T_3"]
+atlas = ExtResource("2_idle")
+region = Rect2(552, 0, 184, 137)
+
+[sub_resource type="AtlasTexture" id="T_4"]
+atlas = ExtResource("2_idle")
+region = Rect2(736, 0, 184, 137)
+
+[sub_resource type="AtlasTexture" id="T_5"]
+atlas = ExtResource("2_idle")
+region = Rect2(920, 0, 184, 137)
+
+[sub_resource type="SpriteFrames" id="SF_trainer"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("T_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("T_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("T_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("T_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("T_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("T_5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Shape_trainer"]
+size = Vector2(72, 72)
+
+[node name="NpcTrainer" type="Area2D"]
+script = ExtResource("1_npc")
+npc_id = "trainer_marrow"
+npc_name = "Marrow"
+npc_role = "trainer"
+met_achievement_id = "met_trainer_marrow"
+prompt_offset_y = -78.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.82, 0.8, 0.78, 1)
+position = Vector2(0, -45)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SF_trainer")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("Shape_trainer")
+
+[node name="InteractPrompt" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -78)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_prompt")

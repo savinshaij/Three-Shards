@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_checkpoint"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/checkpoint-32x32.png" id="2_checkpoint_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/interact-16x16.png" id="3_interact_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(68, 72)
+
+[sub_resource type="Gradient" id="Gradient_lantern"]
+colors = PackedColorArray(1, 0.94, 0.85, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lantern"]
+gradient = SubResource("Gradient_lantern")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_checkpoint")
+checkpoint_id = "checkpoint"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_checkpoint_tex")
+
+[node name="InteractPrompt" type="Sprite2D" parent="."]
+visible = false
+z_index = 10
+position = Vector2(0, -68)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_interact_tex")
+
+[node name="Glow" type="PointLight2D" parent="."]
+position = Vector2(0, -38)
+color = Color(0.96, 0.91, 0.82, 1)
+energy = 0.28
+texture = SubResource("GradientTexture2D_lantern")
+texture_scale = 1.6

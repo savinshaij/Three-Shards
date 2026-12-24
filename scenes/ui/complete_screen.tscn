@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/complete_screen.gd" id="1_complete"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/complete_bg.png" id="2_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Boldonse/Boldonse-Regular.ttf" id="3_boldonse"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="4_lekton"]
+
+[sub_resource type="Gradient" id="Grad_complete_scrim"]
+offsets = PackedFloat32Array(0, 0.38, 0.72, 1)
+colors = PackedColorArray(0.06, 0.06, 0.06, 0.88, 0.125, 0.125, 0.125, 0.54, 0.08, 0.08, 0.08, 0.14, 0.06, 0.06, 0.06, 0.36)
+
+[sub_resource type="GradientTexture2D" id="GradTex_complete_scrim"]
+gradient = SubResource("Grad_complete_scrim")
+width = 256
+height = 8
+
+[sub_resource type="StyleBoxEmpty" id="SB_comp_btn"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="SB_comp_btn_active"]
+bg_color = Color(0.16, 0.16, 0.16, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.92)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[node name="CompleteScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+script = ExtResource("1_complete")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Backdrop" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeftScrim" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradTex_complete_scrim")
+expand_mode = 1
+
+[node name="SafeArea" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 56.0
+offset_right = -68.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameName" type="Label" parent="Root/SafeArea"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_boldonse")
+theme_override_font_sizes/font_size = 40
+text = "THREE SHREDS"
+autowrap_mode = 0
+
+[node name="Kicker" type="Label" parent="Root/SafeArea"]
+layout_mode = 0
+offset_top = 92.0
+offset_right = 400.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.78, 0.78, 0.78, 1)
+theme_override_fonts/font = ExtResource("4_lekton")
+theme_override_font_sizes/font_size = 14
+text = "LABYRINTH CLEARED"
+
+[node name="Title" type="Label" parent="Root/SafeArea"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 600.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_boldonse")
+theme_override_font_sizes/font_size = 28
+text = "THE SHREDS REMAIN"
+autowrap_mode = 0
+
+[node name="Divider" type="ColorRect" parent="Root/SafeArea"]
+layout_mode = 0
+offset_top = 166.0
+offset_right = 116.0
+offset_bottom = 168.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Menu" type="VBoxContainer" parent="Root/SafeArea"]
+layout_mode = 0
+offset_top = 204.0
+offset_right = 360.0
+offset_bottom = 320.0
+theme_override_constants/separation = 10
+
+[node name="PlayAgainButton" type="Button" parent="Root/SafeArea/Menu"]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_comp_btn")
+theme_override_styles/hover = SubResource("SB_comp_btn")
+theme_override_styles/pressed = SubResource("SB_comp_btn_active")
+theme_override_styles/focus = SubResource("SB_comp_btn_active")
+text = "> PLAY AGAIN"
+alignment = 0
+
+[node name="TitleButton" type="Button" parent="Root/SafeArea/Menu"]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_hover_color = Color(0.68, 0.68, 0.68, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("SB_comp_btn")
+theme_override_styles/hover = SubResource("SB_comp_btn")
+theme_override_styles/pressed = SubResource("SB_comp_btn_active")
+theme_override_styles/focus = SubResource("SB_comp_btn_active")
+text = "  QUIT TO TITLE"
+alignment = 0

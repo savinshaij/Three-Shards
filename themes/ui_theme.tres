@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3 uid="uid://7emnq45xat4w"]
+
+[ext_resource type="FontFile" uid="uid://c2hoahwfa0wk0" path="res://assets/fonts/Lekton/Lekton-Regular.ttf" id="1_lekton_reg"]
+[ext_resource type="FontFile" uid="uid://b6el2va8sn3lk" path="res://assets/fonts/Lekton/Lekton-Bold.ttf" id="2_lekton_bold"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.08, 0.08, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.28, 0.28, 1)
+
+[resource]
+default_font = ExtResource("1_lekton_reg")
+default_font_size = 18
+Button/colors/font_color = Color(0.84, 0.84, 0.84, 1)
+Button/colors/font_disabled_color = Color(0.48, 0.48, 0.48, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.84, 0.84, 0.84, 1)
+Button/colors/font_pressed_color = Color(0.88, 0.88, 0.88, 1)
+Button/font_sizes/font_size = 24
+Button/fonts/font = ExtResource("2_lekton_bold")
+Button/styles/disabled = SubResource("StyleBoxEmpty_transparent")
+Button/styles/focus = SubResource("StyleBoxEmpty_transparent")
+Button/styles/hover = SubResource("StyleBoxEmpty_transparent")
+Button/styles/normal = SubResource("StyleBoxEmpty_transparent")
+Button/styles/pressed = SubResource("StyleBoxEmpty_transparent")
+Label/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+Label/font_sizes/font_size = 18
+Label/fonts/font = ExtResource("1_lekton_reg")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")

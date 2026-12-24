@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/goblin_bomb.gd" id="1_bomb"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/projatile-attacks-for-specific-eneimes/Goblin/Bomb_sprite.png" id="tex_1"]
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_0_0"]
+atlas = ExtResource("tex_1")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_1_1"]
+atlas = ExtResource("tex_1")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_2_2"]
+atlas = ExtResource("tex_1")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_3_3"]
+atlas = ExtResource("tex_1")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_4_4"]
+atlas = ExtResource("tex_1")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_5_5"]
+atlas = ExtResource("tex_1")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_6_6"]
+atlas = ExtResource("tex_1")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_7_7"]
+atlas = ExtResource("tex_1")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_8_8"]
+atlas = ExtResource("tex_1")
+region = Rect2(800, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_9_9"]
+atlas = ExtResource("tex_1")
+region = Rect2(900, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_10_10"]
+atlas = ExtResource("tex_1")
+region = Rect2(1000, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_fuse_11_11"]
+atlas = ExtResource("tex_1")
+region = Rect2(1100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_12_12"]
+atlas = ExtResource("tex_1")
+region = Rect2(1200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_13_13"]
+atlas = ExtResource("tex_1")
+region = Rect2(1300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_14_14"]
+atlas = ExtResource("tex_1")
+region = Rect2(1400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_15_15"]
+atlas = ExtResource("tex_1")
+region = Rect2(1500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_16_16"]
+atlas = ExtResource("tex_1")
+region = Rect2(1600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_17_17"]
+atlas = ExtResource("tex_1")
+region = Rect2(1700, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_explode_18_18"]
+atlas = ExtResource("tex_1")
+region = Rect2(1800, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_3_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_4_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_5_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_6_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_7_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_8_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_9_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_10_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_fuse_11_11")
+}],
+"loop": true,
+"name": &"fuse",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_12_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_13_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_14_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_15_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_16_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_17_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explode_18_18")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 16.0
+}]
+
+[sub_resource type="CircleShape2D" id="Circle_bomb"]
+radius = 6.0
+
+[node name="GoblinBomb" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_bomb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"fuse"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_bomb")

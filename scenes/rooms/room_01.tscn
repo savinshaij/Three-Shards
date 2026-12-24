@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://l01e0dsyojox"]
+
+[ext_resource type="Script" uid="uid://dk0qhicla5t16" path="res://scripts/room.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dei64ewtch5ku" path="res://scripts/tile_block.gd" id="2_tile_block"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/trap.tscn" id="4_trap"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="5_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/room_door.tscn" id="6_room_door"]
+
+[node name="Room01" type="Node2D" unique_id=1095364588]
+script = ExtResource("1_room")
+room_title = "1 - The Threshold"
+hint = "Cross the spikes and reach the door on the right. Hold jump for more height."
+
+[node name="SpawnStart" type="Marker2D" parent="." unique_id=619038136]
+position = Vector2(128, 716)
+metadata/spawn_id = "start"
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=1637534954]
+script = ExtResource("2_tile_block")
+size = Vector2(1600, 32)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1075551467]
+position = Vector2(0, 32)
+script = ExtResource("2_tile_block")
+size = Vector2(64, 704)
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1157121959]
+position = Vector2(1568, 32)
+script = ExtResource("2_tile_block")
+size = Vector2(32, 608)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1034746961]
+position = Vector2(0, 736)
+script = ExtResource("2_tile_block")
+size = Vector2(1600, 96)
+
+[node name="Ledge" type="StaticBody2D" parent="." unique_id=934414203]
+position = Vector2(832, 704)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+
+[node name="PlatformA" type="StaticBody2D" parent="." unique_id=1456903889]
+position = Vector2(288, 640)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="PlatformB" type="StaticBody2D" parent="." unique_id=925946031]
+position = Vector2(512, 544)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="PlatformC" type="StaticBody2D" parent="." unique_id=468830257]
+position = Vector2(736, 480)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="PlatformD" type="StaticBody2D" parent="." unique_id=773760443]
+position = Vector2(1024, 608)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="SpikesFloorA" parent="." unique_id=1030239116 instance=ExtResource("4_trap")]
+position = Vector2(416, 736)
+width_tiles = 4
+
+[node name="SpikesFloorB" parent="." unique_id=2067411622 instance=ExtResource("4_trap")]
+position = Vector2(1120, 736)
+width_tiles = 4
+
+[node name="Patroller" parent="." unique_id=890811565 instance=ExtResource("3_enemy")]
+position = Vector2(680, 720)
+
+[node name="CheckpointStart" parent="." unique_id=2032570210 instance=ExtResource("5_checkpoint")]
+position = Vector2(208, 736)
+checkpoint_id = "room_01_start"
+
+[node name="CheckpointExit" parent="." unique_id=1533342629 instance=ExtResource("5_checkpoint")]
+position = Vector2(1440, 736)
+checkpoint_id = "room_01_exit"
+
+[node name="ExitDoor" parent="." unique_id=1705204497 instance=ExtResource("6_room_door")]
+position = Vector2(1504, 640)
+target_room = "res://scenes/rooms/room_02.tscn"
+target_spawn = "from_room_1"
+
+[node name="Sign" type="Label" parent="ExitDoor" unique_id=1497355224]
+offset_left = -96.0
+offset_top = -38.0
+offset_right = 72.0
+offset_bottom = -10.0
+theme_override_colors/font_color = Color(0.78, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "ROOM 2 >"
+horizontal_alignment = 2

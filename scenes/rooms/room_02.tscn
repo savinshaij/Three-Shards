@@ -1,0 +1,105 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/tile_block.gd" id="2_tile_block"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/trap.tscn" id="4_trap"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="5_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/room_door.tscn" id="6_room_door"]
+
+[node name="Room02" type="Node2D"]
+script = ExtResource("1_room")
+room_title = "2 - The Ascent"
+hint = "Climb the ledges or take the high road. Reach the shrine on the far right."
+room_size = Vector2(1792, 896)
+
+[node name="SpawnFromRoom1" type="Marker2D" parent="."]
+position = Vector2(128, 780)
+metadata/spawn_id = "from_room_1"
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("2_tile_block")
+size = Vector2(1792, 32)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 32)
+script = ExtResource("2_tile_block")
+size = Vector2(64, 768)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1728, 32)
+script = ExtResource("2_tile_block")
+size = Vector2(64, 864)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 800)
+script = ExtResource("2_tile_block")
+size = Vector2(1792, 96)
+
+[node name="Pillar" type="StaticBody2D" parent="."]
+position = Vector2(480, 704)
+script = ExtResource("2_tile_block")
+size = Vector2(64, 96)
+
+[node name="Terrace" type="StaticBody2D" parent="."]
+position = Vector2(1184, 704)
+script = ExtResource("2_tile_block")
+size = Vector2(544, 96)
+
+[node name="PlatformA" type="StaticBody2D" parent="."]
+position = Vector2(544, 672)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="PlatformB" type="StaticBody2D" parent="."]
+position = Vector2(768, 576)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="PlatformC" type="StaticBody2D" parent="."]
+position = Vector2(992, 480)
+script = ExtResource("2_tile_block")
+size = Vector2(192, 32)
+one_way = true
+
+[node name="SpikesEntry" parent="." instance=ExtResource("4_trap")]
+position = Vector2(320, 800)
+width_tiles = 4
+
+[node name="SpikesUnderPlatform" parent="." instance=ExtResource("4_trap")]
+position = Vector2(896, 800)
+width_tiles = 4
+
+[node name="SpikesTerrace" parent="." instance=ExtResource("4_trap")]
+position = Vector2(1408, 704)
+width_tiles = 3
+
+[node name="Patroller" parent="." instance=ExtResource("3_enemy")]
+position = Vector2(640, 784)
+patrol_distance = 50.0
+
+[node name="CheckpointStart" parent="." instance=ExtResource("5_checkpoint")]
+position = Vector2(208, 800)
+checkpoint_id = "room_02_start"
+
+[node name="CheckpointFinish" parent="." instance=ExtResource("5_checkpoint")]
+position = Vector2(1616, 704)
+checkpoint_id = "room_02_finish"
+
+[node name="FinishDoor" parent="." instance=ExtResource("6_room_door")]
+position = Vector2(1648, 672)
+is_finish = true
+door_size = Vector2(80, 128)
+
+[node name="Sign" type="Label" parent="FinishDoor"]
+offset_left = -110.0
+offset_top = -38.0
+offset_right = 72.0
+offset_bottom = -10.0
+theme_override_colors/font_color = Color(0.78, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "SHRINE >"
+horizontal_alignment = 2

@@ -1,0 +1,323 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/demon_hound.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_vision.gd" id="3_vision"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_movement.gd" id="4_movement"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_pathing.gd" id="5_pathing"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_scent.gd" id="6_scent"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-idle.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-run.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-bite.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-prepare-jump.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-jumping.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-falling.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-fall-recovery.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-knockback.png" id="tex_8"]
+[ext_resource type="Texture2D" path="res://assets/art/enemies/demon-hound/spritesheets/1x/demon-hound-death-landed.png" id="tex_9"]
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0_0"]
+atlas = ExtResource("tex_1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1_1"]
+atlas = ExtResource("tex_1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_0_2"]
+atlas = ExtResource("tex_2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_1_3"]
+atlas = ExtResource("tex_2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_2_4"]
+atlas = ExtResource("tex_2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_3_5"]
+atlas = ExtResource("tex_2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_4_6"]
+atlas = ExtResource("tex_2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_5_7"]
+atlas = ExtResource("tex_2")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_0_8"]
+atlas = ExtResource("tex_3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_1_9"]
+atlas = ExtResource("tex_3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_2_10"]
+atlas = ExtResource("tex_3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_3_11"]
+atlas = ExtResource("tex_3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_4_12"]
+atlas = ExtResource("tex_3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_5_13"]
+atlas = ExtResource("tex_3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_6_14"]
+atlas = ExtResource("tex_3")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_7_15"]
+atlas = ExtResource("tex_3")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_bite_8_16"]
+atlas = ExtResource("tex_3")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_prepare_jump_0_17"]
+atlas = ExtResource("tex_4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_prepare_jump_1_18"]
+atlas = ExtResource("tex_4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_0_19"]
+atlas = ExtResource("tex_5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_0_20"]
+atlas = ExtResource("tex_6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_recover_0_21"]
+atlas = ExtResource("tex_7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_recover_1_22"]
+atlas = ExtResource("tex_7")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_hurt_0_23"]
+atlas = ExtResource("tex_8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_0_24"]
+atlas = ExtResource("tex_9")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_1_25"]
+atlas = ExtResource("tex_9")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_2_26"]
+atlas = ExtResource("tex_9")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_3_27"]
+atlas = ExtResource("tex_9")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_die_4_28"]
+atlas = ExtResource("tex_9")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_main"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_1_1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_run_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_3_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_4_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_5_7")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_0_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_1_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_2_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_3_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_4_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_5_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_6_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_7_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bite_8_16")
+}],
+"loop": false,
+"name": &"bite",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_prepare_jump_0_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_prepare_jump_1_18")
+}],
+"loop": false,
+"name": &"prepare_jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_jump_0_19")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_fall_0_20")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_recover_0_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_recover_1_22")
+}],
+"loop": false,
+"name": &"recover",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_hurt_0_23")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_die_0_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_1_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_2_26")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_3_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_die_4_28")
+}],
+"loop": false,
+"name": &"die",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(30, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_hurt"]
+size = Vector2(32, 22)
+
+[node name="DemonHound" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("1_enemy")
+enemy_name = "Demon Hound"
+move_speed = 95.0
+chase_speed = 185.0
+patrol_distance = 110.0
+contact_damage = 1
+attack_damage = 2
+attack_range = 58.0
+attack_cooldown = 1.25
+is_flying = false
+sprite_faces_left = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.0, -37.0)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_main")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Rect_hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 3
+
+[node name="Vision" type="Node" parent="."]
+script = ExtResource("3_vision")
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("4_movement")
+
+[node name="Pathing" type="Node" parent="."]
+script = ExtResource("5_pathing")
+
+[node name="Scent" type="Node" parent="."]
+script = ExtResource("6_scent")

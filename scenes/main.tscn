@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cdj1c7dm7hovg"]
+
+[ext_resource type="Script" uid="uid://bhtviyq2y4ga1" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://ddl2s3r4ymdy1" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://cpxxrs2jsto24" path="res://scripts/game_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" uid="uid://brqveu5jynmu0" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://cef3nd8p5gl11" path="res://scenes/ui/title_screen.tscn" id="5_title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/complete_screen.tscn" id="7_complete"]
+[ext_resource type="Shader" uid="uid://c8dspejd5o6v6" path="res://shaders/limbo_filter.gdshader" id="8_limbo_shader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/checkpoint_menu.tscn" id="9_checkpoint_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="10_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="11_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/trade_popup_ui.tscn" id="12_trade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/admin_deeds_ui.tscn" id="13_admin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="14_settings"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_limbo"]
+shader = ExtResource("8_limbo_shader")
+shader_parameter/saturation = 0.14
+shader_parameter/contrast = 1.18
+shader_parameter/brightness = -0.02
+shader_parameter/tint = Color(0.84, 0.89, 0.94, 1)
+shader_parameter/vignette_strength = 0.58
+shader_parameter/vignette_softness = 0.72
+
+[node name="Main" type="Node" unique_id=1533989466]
+process_mode = 3
+script = ExtResource("1_game")
+
+[node name="World" type="Node2D" parent="." unique_id=1008954230]
+process_mode = 1
+
+[node name="Player" parent="." unique_id=1330601159 instance=ExtResource("2_player")]
+process_mode = 1
+position = Vector2(224, 684)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=651577746]
+process_mode = 1
+zoom = Vector2(2, 2)
+limit_smoothed = true
+position_smoothing_enabled = true
+script = ExtResource("3_camera")
+
+[node name="LimboFilter" type="CanvasLayer" parent="." unique_id=1083749210]
+layer = 5
+
+[node name="FilterRect" type="ColorRect" parent="LimboFilter" unique_id=1083749211]
+material = SubResource("ShaderMaterial_limbo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hud" parent="." unique_id=124303792 instance=ExtResource("4_hud")]
+
+[node name="TitleScreen" parent="." unique_id=665332982 instance=ExtResource("5_title")]
+
+[node name="CompleteScreen" parent="." unique_id=922686504 instance=ExtResource("7_complete")]
+
+[node name="PauseMenu" parent="." unique_id=2138936907 instance=ExtResource("6_pause")]
+
+[node name="SettingsMenu" parent="." instance=ExtResource("14_settings")]
+
+[node name="CheckpointMenu" parent="." instance=ExtResource("9_checkpoint_menu")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("10_dialogue")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("11_inventory")]
+
+[node name="TradePopupUI" parent="." instance=ExtResource("12_trade")]
+
+[node name="AdminDeedsUI" parent="." instance=ExtResource("13_admin")]
+
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=1425657051]
+layer = 50
+
+[node name="FadeRect" type="ColorRect" parent="FadeLayer" unique_id=625850741]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.04, 1)

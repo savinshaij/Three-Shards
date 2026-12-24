@@ -1,0 +1,558 @@
+[gd_scene format=3 uid="uid://6pfpxxl27jem"]
+
+[ext_resource type="Script" uid="uid://dk0qhicla5t16" path="res://scripts/room.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://bi7mnjhbkgxrw" path="res://scripts/cave_block.gd" id="2_cave_block"]
+[ext_resource type="Script" uid="uid://ykxryjy00lhl" path="res://scripts/cave_silhouette.gd" id="3_sil"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/trap.tscn" id="5_trap"]
+[ext_resource type="PackedScene" path="res://scenes/checkpoint.tscn" id="6_checkpoint"]
+[ext_resource type="Texture2D" uid="uid://v4bnn6yet5ue" path="res://assets/art/background/Parallax Cave/1.png" id="7_bg1"]
+[ext_resource type="Texture2D" uid="uid://8qqbqd530r4t" path="res://assets/art/background/Parallax Cave/2.png" id="8_bg2"]
+[ext_resource type="Texture2D" uid="uid://du3hm7cdoo4jo" path="res://assets/art/background/Parallax Cave/3fx.png" id="9_bg3fx"]
+[ext_resource type="Texture2D" uid="uid://b3dqtqaup1shd" path="res://assets/art/background/Parallax Cave/4.png" id="10_bg4"]
+[ext_resource type="Texture2D" uid="uid://blwaunkgb5v8q" path="res://assets/art/background/Parallax Cave/5.png" id="11_bg5"]
+[ext_resource type="Texture2D" uid="uid://cqnfj7mryqtul" path="res://assets/art/background/Parallax Cave/8fx.png" id="12_bg8fx"]
+[ext_resource type="Texture2D" uid="uid://4rg3vfyufabh" path="res://assets/art/background/Parallax Cave/7.png" id="13_bg7"]
+[ext_resource type="Texture2D" uid="uid://c1xxp4mx05y78" path="res://assets/art/background/Parallax Cave/9.png" id="14_bg9"]
+
+[node name="RoomCavern" type="Node2D" unique_id=1425726384]
+script = ExtResource("1_room")
+room_title = "Forgotten Cavern"
+hint = "Explore the upper and lower paths. Press X or J to slash enemies. Touch lanterns to save & heal."
+room_size = Vector2(3840, 1440)
+
+[node name="CavernAmbient" type="CanvasModulate" parent="." unique_id=291202126]
+color = Color(0.71875, 0.71875, 0.71875, 1)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=164291744]
+scroll_ignore_camera_zoom = true
+
+[node name="LayerSky" type="ParallaxLayer" parent="ParallaxBackground" unique_id=441863256]
+motion_scale = Vector2(0.04, 0.02)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerSky" unique_id=512429109]
+modulate = Color(0.76, 0.8, 0.84, 1)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("7_bg1")
+centered = false
+
+[node name="LayerFarPillars" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1706655153]
+motion_scale = Vector2(0.09, 0.04)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerFarPillars" unique_id=729123316]
+modulate = Color(0.66, 0.7, 0.74, 0.94)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("8_bg2")
+centered = false
+
+[node name="LayerRaysFar" type="ParallaxLayer" parent="ParallaxBackground" unique_id=695480553]
+motion_scale = Vector2(0.13, 0.06)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerRaysFar" unique_id=527899704]
+modulate = Color(0.95, 0.97, 1, 0.22)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("9_bg3fx")
+centered = false
+
+[node name="LayerMidFar" type="ParallaxLayer" parent="ParallaxBackground" unique_id=477497294]
+motion_scale = Vector2(0.19, 0.08)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerMidFar" unique_id=1633278152]
+modulate = Color(0.54, 0.58, 0.62, 0.96)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("10_bg4")
+centered = false
+
+[node name="LayerMidStalactites" type="ParallaxLayer" parent="ParallaxBackground" unique_id=269519791]
+motion_scale = Vector2(0.28, 0.11)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerMidStalactites" unique_id=1379246300]
+modulate = Color(0.38, 0.42, 0.46, 0.96)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("11_bg5")
+centered = false
+
+[node name="LayerRaysNear" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1623709392]
+motion_scale = Vector2(0.33, 0.13)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerRaysNear" unique_id=287835815]
+modulate = Color(0.96, 0.98, 1, 0.25)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("12_bg8fx")
+centered = false
+
+[node name="LayerNearCave" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2105762772]
+motion_scale = Vector2(0.44, 0.17)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerNearCave" unique_id=1066061148]
+modulate = Color(0.24, 0.27, 0.31, 0.96)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("13_bg7")
+centered = false
+
+[node name="LayerClosestRim" type="ParallaxLayer" parent="ParallaxBackground" unique_id=915985768]
+motion_scale = Vector2(0.58, 0.22)
+motion_mirroring = Vector2(1382.4, 0)
+
+[node name="Sprite" type="Sprite2D" parent="ParallaxBackground/LayerClosestRim" unique_id=228114793]
+modulate = Color(0.14, 0.16, 0.19, 0.9)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("14_bg9")
+centered = false
+
+[node name="SpawnStart" type="Marker2D" parent="." unique_id=1445492245]
+position = Vector2(192, 1084)
+metadata/spawn_id = "start"
+
+[node name="BackSilhouettes" type="Node2D" parent="." unique_id=1277717608]
+z_index = -5
+
+[node name="PillarA" type="Node2D" parent="BackSilhouettes" unique_id=1876640746]
+position = Vector2(464, 80)
+script = ExtResource("3_sil")
+size = Vector2(68, 1024)
+silhouette_color = Color(0.22, 0.25, 0.29, 0.42)
+
+[node name="PillarB" type="Node2D" parent="BackSilhouettes" unique_id=149828335]
+position = Vector2(1072, 80)
+script = ExtResource("3_sil")
+size = Vector2(56, 1168)
+silhouette_color = Color(0.22, 0.25, 0.29, 0.42)
+
+[node name="PillarC" type="Node2D" parent="BackSilhouettes" unique_id=199182812]
+position = Vector2(1840, 80)
+script = ExtResource("3_sil")
+size = Vector2(80, 1120)
+silhouette_color = Color(0.22, 0.25, 0.29, 0.42)
+
+[node name="PillarD" type="Node2D" parent="BackSilhouettes" unique_id=519439647]
+position = Vector2(2464, 80)
+script = ExtResource("3_sil")
+size = Vector2(72, 1120)
+silhouette_color = Color(0.22, 0.25, 0.29, 0.42)
+
+[node name="PillarE" type="Node2D" parent="BackSilhouettes" unique_id=2100933568]
+position = Vector2(3424, 80)
+script = ExtResource("3_sil")
+size = Vector2(62, 1120)
+silhouette_color = Color(0.22, 0.25, 0.29, 0.42)
+
+[node name="ArchEntry" type="Node2D" parent="BackSilhouettes" unique_id=1705738900]
+position = Vector2(64, 624)
+script = ExtResource("3_sil")
+kind = 3
+size = Vector2(224, 480)
+silhouette_color = Color(0.18, 0.21, 0.25, 0.55)
+
+[node name="StalactiteA" type="Node2D" parent="BackSilhouettes" unique_id=995918314]
+position = Vector2(768, 80)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(96, 224)
+silhouette_color = Color(0.042, 0.048, 0.058, 0.95)
+
+[node name="StalactiteB" type="Node2D" parent="BackSilhouettes" unique_id=72749991]
+position = Vector2(1488, 80)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(112, 208)
+silhouette_color = Color(0.042, 0.048, 0.058, 0.95)
+
+[node name="StalactiteC" type="Node2D" parent="BackSilhouettes" unique_id=1925020540]
+position = Vector2(2160, 80)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(128, 256)
+silhouette_color = Color(0.042, 0.048, 0.058, 0.95)
+
+[node name="StalactiteD" type="Node2D" parent="BackSilhouettes" unique_id=745313141]
+position = Vector2(3040, 80)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(104, 240)
+silhouette_color = Color(0.042, 0.048, 0.058, 0.95)
+
+[node name="RootsA" type="Node2D" parent="BackSilhouettes" unique_id=369343940]
+position = Vector2(944, 896)
+script = ExtResource("3_sil")
+kind = 2
+size = Vector2(96, 128)
+silhouette_color = Color(0.032, 0.036, 0.044, 0.95)
+
+[node name="RootsB" type="Node2D" parent="BackSilhouettes" unique_id=1226482429]
+position = Vector2(1984, 768)
+script = ExtResource("3_sil")
+kind = 2
+size = Vector2(112, 144)
+silhouette_color = Color(0.032, 0.036, 0.044, 0.95)
+
+[node name="RootsC" type="Node2D" parent="BackSilhouettes" unique_id=874421004]
+position = Vector2(2912, 928)
+script = ExtResource("3_sil")
+kind = 2
+size = Vector2(112, 160)
+silhouette_color = Color(0.032, 0.036, 0.044, 0.95)
+
+[node name="OuterCeiling" type="StaticBody2D" parent="." unique_id=1706866328]
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(3840, 80)
+has_top_crust = false
+hanging_underside = true
+sculpted_sides = false
+underside_depth = 64.0
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1906378948]
+position = Vector2(0, 80)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(64, 1360)
+has_top_crust = false
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1073181534]
+position = Vector2(3776, 80)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(64, 1360)
+has_top_crust = false
+
+[node name="EntryFloor" type="StaticBody2D" parent="." unique_id=1573376934]
+position = Vector2(64, 1104)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(800, 336)
+
+[node name="EntryStepDown" type="StaticBody2D" parent="." unique_id=1479641351]
+position = Vector2(864, 1136)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(112, 304)
+
+[node name="TwinPathFloor" type="StaticBody2D" parent="." unique_id=529888927]
+position = Vector2(976, 1248)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(688, 192)
+
+[node name="CentralHallFloor" type="StaticBody2D" parent="." unique_id=234980539]
+position = Vector2(1664, 1200)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(1024, 240)
+
+[node name="EastStepFloor" type="StaticBody2D" parent="." unique_id=326496685]
+position = Vector2(2688, 1248)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(352, 192)
+
+[node name="ChasmFloor" type="StaticBody2D" parent="." unique_id=2145387948]
+position = Vector2(3040, 1344)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(320, 96)
+
+[node name="EastSanctuaryFloor" type="StaticBody2D" parent="." unique_id=1900114602]
+position = Vector2(3360, 1200)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(416, 240)
+
+[node name="EntryAlcoveLedge" type="StaticBody2D" parent="." unique_id=110672800]
+position = Vector2(192, 928)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(256, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 34.0
+
+[node name="EntryMidStep" type="StaticBody2D" parent="." unique_id=1769304521]
+position = Vector2(544, 992)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(160, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 28.0
+
+[node name="TwinMidIsland" type="StaticBody2D" parent="." unique_id=156516787]
+position = Vector2(1056, 1056)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(224, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 36.0
+
+[node name="TwinBridgeHigh" type="StaticBody2D" parent="." unique_id=684962281]
+position = Vector2(768, 864)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(320, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 42.0
+
+[node name="TwinSolidIsland" type="StaticBody2D" parent="." unique_id=1750363114]
+position = Vector2(1216, 800)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(352, 64)
+hanging_underside = true
+underside_depth = 48.0
+
+[node name="TwinSkyShelf" type="StaticBody2D" parent="." unique_id=190440054]
+position = Vector2(960, 688)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(208, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 30.0
+
+[node name="TwinVaultStep" type="StaticBody2D" parent="." unique_id=441407206]
+position = Vector2(1184, 608)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(144, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 26.0
+
+[node name="HallPlatLow" type="StaticBody2D" parent="." unique_id=1881594730]
+position = Vector2(1664, 1088)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(224, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 36.0
+
+[node name="HallPlatMid" type="StaticBody2D" parent="." unique_id=209214844]
+position = Vector2(1984, 976)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(256, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 42.0
+
+[node name="HallPlatRight" type="StaticBody2D" parent="." unique_id=1208987303]
+position = Vector2(2320, 880)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(240, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 36.0
+
+[node name="HallBridgeLeft" type="StaticBody2D" parent="." unique_id=1729778389]
+position = Vector2(1600, 832)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(176, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 28.0
+
+[node name="HallDividingLedge" type="StaticBody2D" parent="." unique_id=674546011]
+position = Vector2(1824, 768)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(352, 64)
+hanging_underside = true
+underside_depth = 48.0
+
+[node name="HallUpperStep" type="StaticBody2D" parent="." unique_id=339473710]
+position = Vector2(2208, 656)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(176, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 30.0
+
+[node name="VaultFloorLeft" type="StaticBody2D" parent="." unique_id=1384360930]
+position = Vector2(1312, 544)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(320, 64)
+hanging_underside = true
+underside_depth = 48.0
+
+[node name="VaultBridge" type="StaticBody2D" parent="." unique_id=2021870588]
+position = Vector2(1712, 480)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(224, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 34.0
+
+[node name="VaultFloorRight" type="StaticBody2D" parent="." unique_id=933601527]
+position = Vector2(2016, 528)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(416, 64)
+hanging_underside = true
+underside_depth = 46.0
+
+[node name="VaultHighShelf" type="StaticBody2D" parent="." unique_id=473004703]
+position = Vector2(1504, 352)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(256, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 32.0
+
+[node name="ChasmMidIsland" type="StaticBody2D" parent="." unique_id=35608729]
+position = Vector2(3088, 1168)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(208, 48)
+hanging_underside = true
+underside_depth = 44.0
+
+[node name="EastStep1" type="StaticBody2D" parent="." unique_id=1199583583]
+position = Vector2(3440, 1088)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(240, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 34.0
+
+[node name="EastStep2" type="StaticBody2D" parent="." unique_id=1016144102]
+position = Vector2(3168, 976)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(224, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 32.0
+
+[node name="EastRidge" type="StaticBody2D" parent="." unique_id=774252524]
+position = Vector2(2720, 864)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(400, 64)
+hanging_underside = true
+underside_depth = 48.0
+
+[node name="EastClimbStep" type="StaticBody2D" parent="." unique_id=801117408]
+position = Vector2(3200, 768)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(176, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 30.0
+
+[node name="EastUpperPerch" type="StaticBody2D" parent="." unique_id=221691323]
+position = Vector2(2864, 672)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(288, 32)
+one_way = true
+hanging_underside = true
+underside_depth = 34.0
+
+[node name="EastOverlook" type="StaticBody2D" parent="." unique_id=231012121]
+position = Vector2(2544, 544)
+collision_mask = 0
+script = ExtResource("2_cave_block")
+size = Vector2(272, 32)
+one_way = true
+hanging_underside = true
+
+[node name="ForegroundSilhouettes" type="Node2D" parent="." unique_id=1665397846]
+z_index = 6
+
+[node name="FgStalactite1" type="Node2D" parent="ForegroundSilhouettes" unique_id=2060120006]
+position = Vector2(608, 64)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(112, 160)
+silhouette_color = Color(0.012, 0.013, 0.016, 1)
+
+[node name="FgStalactite2" type="Node2D" parent="ForegroundSilhouettes" unique_id=2017901526]
+position = Vector2(1696, 64)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(128, 176)
+silhouette_color = Color(0.012, 0.013, 0.016, 1)
+
+[node name="FgStalactite3" type="Node2D" parent="ForegroundSilhouettes" unique_id=669262592]
+position = Vector2(2784, 64)
+script = ExtResource("3_sil")
+kind = 1
+size = Vector2(104, 144)
+silhouette_color = Color(0.012, 0.013, 0.016, 1)
+
+[node name="FgRootsRight" type="Node2D" parent="ForegroundSilhouettes" unique_id=11207740]
+position = Vector2(3680, 80)
+script = ExtResource("3_sil")
+kind = 2
+size = Vector2(128, 224)
+silhouette_color = Color(0.012, 0.013, 0.016, 1)
+
+[node name="SpikesTwinPitA" parent="." unique_id=805717604 instance=ExtResource("5_trap")]
+position = Vector2(1024, 1248)
+width_tiles = 3
+
+[node name="SpikesTwinPitB" parent="." unique_id=1794184866 instance=ExtResource("5_trap")]
+position = Vector2(1488, 1248)
+width_tiles = 3
+
+[node name="SpikesChasm" parent="." unique_id=1855906460 instance=ExtResource("5_trap")]
+position = Vector2(3152, 1344)
+width_tiles = 6
+
+[node name="EnemyEntry" parent="." unique_id=440181408 instance=ExtResource("4_enemy")]
+position = Vector2(672, 1088)
+patrol_distance = 110.0
+
+[node name="EnemyTwinLow" parent="." unique_id=1085695579 instance=ExtResource("4_enemy")]
+position = Vector2(1280, 1232)
+patrol_distance = 110.0
+
+[node name="EnemyTwinHigh" parent="." unique_id=983169292 instance=ExtResource("4_enemy")]
+position = Vector2(1392, 784)
+patrol_distance = 110.0
+
+[node name="EnemyCentralHall" parent="." unique_id=691237450 instance=ExtResource("4_enemy")]
+position = Vector2(2320, 1184)
+patrol_distance = 160.0
+
+[node name="EnemyVault" parent="." unique_id=470813749 instance=ExtResource("4_enemy")]
+position = Vector2(2224, 512)
+patrol_distance = 120.0
+
+[node name="EnemyChasmIsland" parent="." unique_id=672946797 instance=ExtResource("4_enemy")]
+position = Vector2(3192, 1152)
+patrol_distance = 64.0
+
+[node name="EnemyEastRidge" parent="." unique_id=1274587873 instance=ExtResource("4_enemy")]
+position = Vector2(2920, 848)
+patrol_distance = 120.0
+
+[node name="CheckpointEntry" parent="." unique_id=1024419536 instance=ExtResource("6_checkpoint")]
+position = Vector2(320, 1104)
+checkpoint_id = "cavern_entry"
+
+[node name="CheckpointHall" parent="." unique_id=707321644 instance=ExtResource("6_checkpoint")]
+position = Vector2(1920, 1200)
+checkpoint_id = "cavern_hall"
+
+[node name="CheckpointEast" parent="." unique_id=240438039 instance=ExtResource("6_checkpoint")]
+position = Vector2(3616, 1200)
+checkpoint_id = "cavern_east"
